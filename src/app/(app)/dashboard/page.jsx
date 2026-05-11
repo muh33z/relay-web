@@ -2,12 +2,14 @@
 import { useEffect, useState } from "react"
 import { api } from "@/lib/api"
 import DeviceCard from "@/components/DeviceCard/DeviceCard"
+import PairingModal from "@/components/PairingModal/PairingModal"
 import './dashboard.css'
 
 export default function DashboardPage() {
     const [devices, setDevices] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
+    const [isModalOpen, setIsModalOpen] = useState(false)
 
     const fetchDevices = async () => {
         try {
@@ -33,9 +35,14 @@ export default function DashboardPage() {
         <div className="dashboard-container">
             <header className="dashboard-header">
                 <h1>Your Devices</h1>
-                <button className="pair-btn" onClick={() => window.alert("Trigger Pairing Modal Code")}>
+                <button className="pair-btn" onClick={() => setIsModalOpen(true)}>
                     + Pair New Device
                 </button>
+
+                <PairingModal
+                    isOpen={isModalOpen}
+                    onClose={() => setIsModalOpen(false)}
+                />
             </header>
 
             {error && <p className="error-text">{error}</p>}

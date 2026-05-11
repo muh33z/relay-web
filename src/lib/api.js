@@ -10,7 +10,7 @@ async function request(endpoint, { body, ...customConfig } = {}) {
 
     const config = {
         method: body ? 'POST' : 'GET',
-        ...customConfig.headers,
+        ...customConfig,
         headers: {
             ...headers,
             ...customConfig.headers,
