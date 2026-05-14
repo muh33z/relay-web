@@ -10,6 +10,7 @@ async function request(endpoint, { body, ...customConfig } = {}) {
 
     const config = {
         method: body ? 'POST' : 'GET',
+        credentials: 'include',
         ...customConfig,
         headers: {
             ...headers,
@@ -51,7 +52,7 @@ export const api = {
         generate: () => request('/pairing/generate', { method: 'POST' }),
     },
     links: {
-        send: (url, title, target_ids) => request('/links', { body: { url, title, target_ids } }),
+        send: (url, title, target_ids) => request('/links/send', { body: { url, title, target_ids } }),
         getHistory: (status) => request(`/links/history${status ? `?status=${status}` : ''}`),
     },
 }

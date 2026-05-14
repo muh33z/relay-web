@@ -10,9 +10,13 @@ export function AuthProvider({ children }) {
     const [loading, setLoading] = useState(true)
     const router = useRouter()
 
-    const login = (data) => {
+    const restoreSession = (data) => {
         localStorage.setItem('relay_token', data.access_token)
         setUser({ id: data.user_id, username: data.username })
+    }
+
+    const login = (data) => {
+        restoreSession(data)
         router.push('/dashboard')
     }
 
@@ -27,7 +31,7 @@ export function AuthProvider({ children }) {
         async function checkSession() {
             try {
                 const data = await api.auth.refresh()
-                login(data)
+                restoreSession(data)
             } catch (err) {
                 console.log('No active session')
             } finally {

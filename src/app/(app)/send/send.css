@@ -1,0 +1,76 @@
+.send-page {
+    padding: 1.5rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.link-preview {
+    background: #f3f4f6;
+    padding: 1rem;
+    border-radius: 12px;
+    margin: 1.5rem 0;
+    border-left: 4px solid #000;
+}
+
+.preview-title {
+    font-weight: 600;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.preview-url {
+    font-size: 0.85rem;
+    color: #666;
+    word-break: break-all;
+}
+
+.target-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.target-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.target-card:active {
+    transform: scale(0.98);
+}
+
+.target-name {
+    display: block;
+    font-weight: 600;
+}
+
+.target-meta {
+    font-size: 0.8rem;
+    color: #9ca3af;
+}
+
+.send-arrow {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.cancel-btn {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 12px;
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+}
+
