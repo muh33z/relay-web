@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 import { api } from "@/lib/api"
 import DeviceCard from "@/components/DeviceCard/DeviceCard"
 import PairingModal from "@/components/PairingModal/PairingModal"
+import { MdAdd } from "react-icons/md"
 import './dashboard.css'
 
 export default function DashboardPage() {
@@ -36,7 +37,8 @@ export default function DashboardPage() {
             <header className="dashboard-header">
                 <h1>Your Devices</h1>
                 <button className="pair-btn" onClick={() => setIsModalOpen(true)}>
-                    + Pair New Device
+                    <MdAdd size={20} />
+                    <span className="pair-btn-text">Pair New Device</span>
                 </button>
 
                 <PairingModal
