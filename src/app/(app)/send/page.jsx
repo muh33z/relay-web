@@ -98,7 +98,7 @@ export default function SendPage() {
                             />
                         </div>
 
-                        <button type="submit" disabled={!url} className="action-btn-primary">Routing resource:</button>
+                        <button type="submit" disabled={!url} className="action-btn-primary">Send Link</button>
                     </form>
                 ) : (
                     <div className="target-section">
