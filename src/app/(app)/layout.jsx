@@ -2,6 +2,7 @@
 import { useAuth } from "@/context/AuthContext"
 import { useRouter } from "next/navigation"
 import { useEffect } from "react"
+import NavigationTabs from "@/components/NavigationTabs/NavigationTabs"
 
 export default function ProtectedLayout({ children }) {
     const { user, loading } = useAuth()
@@ -15,5 +16,10 @@ export default function ProtectedLayout({ children }) {
 
     if (loading) return <div className="loading-screen">Relaying...</div>
 
-    return user ? <>{children}</> : null
+    return user ? (
+        <div style={{ paddingBottom: '6rem' }}>
+            <NavigationTabs />
+            {children}
+        </div>
+    ) : null
 }
