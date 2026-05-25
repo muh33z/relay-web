@@ -18,6 +18,7 @@
   padding: 0.25rem;
   height: 3.5rem;
   align-items: stretch;
+  box-sizing: border-box;
 }
 
 @media (max-width: 639px) {
@@ -44,13 +45,14 @@
   background: transparent;
   color: #666666;
   cursor: pointer;
-  height: 100%;
   min-width: 100px;
+  box-sizing: border-box;
 }
 
 @media (max-width: 639px) {
   .nav-tabs-trigger {
     min-width: 60px;
+    padding: 0.25rem 0.5rem;
   }
   .nav-text {
     display: none;
