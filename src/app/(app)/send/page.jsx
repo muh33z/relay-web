@@ -67,6 +67,20 @@ export default function SendPage() {
         }
     }
 
+    const getBrowserIcon = (browserName) => {
+        if (!browserName) return '/icons/chrome.svg'
+        const name = browserName.toLowerCase()
+        if (name.includes('edge')) return '/icons/edge.svg'
+        if (name.includes('chrome') || name.includes('chromium')) return '/icons/chrome.svg'
+        return '/icons/chrome.svg'
+    }
+
+    const formatOS = (osName) => {
+        if (!osName) return 'Unknown'
+        if (osName.toLowerCase().includes('windows')) return 'Windows'
+        return osName
+    }
+
     if (loading) {
         return (
             <div className="send-page-loading">
@@ -126,9 +140,14 @@ export default function SendPage() {
                                         disabled={sending}
                                         onClick={() => handleRelay(device.id)}
                                     >
-                                        <div className="target-info">
-                                            <span className="target-name">{device.nickname}</span>
-                                            <span className="target-meta">{device.browser} • {device.os}</span>
+                                        <div className="target-card-content">
+                                            <div className="target-icon-wrapper">
+                                                <img src={getBrowserIcon(device.browser)} alt={device.browser} className="target-browser-icon" />
+                                            </div>
+                                            <div className="target-info">
+                                                <span className="target-name">{device.nickname}</span>
+                                                <span className="target-meta">{formatOS(device.os)}</span>
+                                            </div>
                                         </div>
                                         <div className="send-arrow">
                                             {sending ? '...' : '→'}

@@ -132,6 +132,29 @@
     transform: translateY(-2px);
 }
 
+.target-card-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.target-icon-wrapper {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #f1f5f9;
+}
+
+.target-browser-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
 .target-info {
     display: flex;
     flex-direction: column;
