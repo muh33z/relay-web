@@ -1,3 +1,14 @@
+:root {
+    --base-100: #fff;
+    --base-200: #fbfff2;
+    --base-300: #e7ebdf;
+    --base-400: #fd4400;
+    --base-500: #e7ebdf;
+    --base-600: #2668fd;
+    --base-700: #fdcb40;
+    --base-800: #0f0f0f;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -22,3 +33,4 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 1.25rem;
     font-weight: 500;
 }
+
