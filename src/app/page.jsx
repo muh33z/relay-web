@@ -5,9 +5,62 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ReactLenis } from 'lenis/react'
 import { useGSAP } from '@gsap/react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const faqs = [
+  {
+    question: 'Why not just use Chrome\'s "Send to your devices" feature?',
+    answer: "Chrome's built-in feature only works if you're using Chrome on both devices, signed into the exact same Google account. If you have two Chrome profiles with different Google accounts, it won't work between them. If your phone runs Chrome but your laptop runs Edge or Brave, it won't work at all. Relay works across every browser and every profile, with no restrictions."
+  },
+  {
+    question: "Does Relay work if my phone or laptop is turned off?",
+    answer: "Yes. When you send a link, it gets saved to a queue. The moment you open that browser again, the link is waiting and opens automatically. You don't have to do anything."
+  },
+  {
+    question: "Can I send a link to multiple browsers at the same time?",
+    answer: "Yes. When you send a link you can pick as many targets as you want. One link can open across three different browsers on two different devices simultaneously."
+  },
+  {
+    question: "Do both devices need to be on the same Wi-Fi network?",
+    answer: "No. Relay works over the internet, so your devices can be anywhere. Your phone on mobile data and your laptop on a completely different network — it still works."
+  },
+  {
+    question: "What browsers does Relay support?",
+    answer: "Any browser that supports extensions. Chrome, Edge, Brave, Firefox, Arc — if it has an extension store, Relay works on it. You can even have multiple profiles of the same browser all registered separately."
+  },
+  {
+    question: "Is my data private?",
+    answer: "Relay only stores the URL, the page title, and which device it was meant for. Links are marked as opened and cleared from the queue once delivered. We don't read your links, sell your data, or show you ads."
+  }
+];
+
+function FAQItem({ question, answer }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const contentRef = useRef(null);
+
+  return (
+    <div className={`faq-item ${isOpen ? 'open' : ''}`}>
+      <div className="faq-question" onClick={() => setIsOpen(!isOpen)}>
+        <h4>{question}</h4>
+        <div className="faq-icon">
+          <ion-icon name={isOpen ? 'remove' : 'add'}></ion-icon>
+        </div>
+      </div>
+      <div 
+        className="faq-answer-wrapper" 
+        style={{ 
+          height: isOpen ? contentRef.current?.scrollHeight : 0 
+        }}
+      >
+        <div className="faq-answer" ref={contentRef}>
+          <p>{answer}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function LandingPage() {
   const lenisRef = useRef()
@@ -215,9 +268,16 @@ export default function LandingPage() {
       </section>
 
       <section className='faq'>
-        <h3>
-          Why use Relay
-        </h3>
+        <div className="faq-container">
+          <h3 className="faq-title">
+            Frequently Asked Questions
+          </h3>
+          <div className="faq-list">
+            {faqs.map((faq, i) => (
+              <FAQItem key={i} question={faq.question} answer={faq.answer} />
+            ))}
+          </div>
+        </div>
       </section>
     </>
   )
