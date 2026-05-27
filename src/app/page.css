@@ -66,9 +66,10 @@ section {
     box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
-.hero-badge ion-icon {
-    font-size: 1.2rem;
-    color: var(--base-400);
+.hero-badge-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    object-fit: contain;
 }
 
 .hero-badge .badge-text {

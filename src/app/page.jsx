@@ -1,6 +1,7 @@
 'use client'
 
 import './page.css'
+import NavBar from '../components/NavBar/NavBar'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ReactLenis } from 'lenis/react'
@@ -208,10 +209,11 @@ export default function LandingPage() {
   return (
     <>
       <ReactLenis root options={{ autoRaf: false }} ref={lenisRef} />
+      <NavBar />
       <section className='hero' ref={containerRef}>
         <div className='hero-content'>
           <div className="hero-badge">
-            <ion-icon name="rocket"></ion-icon>
+            <img src="/relay.png" alt="Relay logo" className="hero-badge-icon" />
             <span className="badge-text">Relay</span>
           </div>
           <h1>
