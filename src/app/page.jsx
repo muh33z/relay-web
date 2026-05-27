@@ -210,7 +210,15 @@ export default function LandingPage() {
       <ReactLenis root options={{ autoRaf: false }} ref={lenisRef} />
       <section className='hero' ref={containerRef}>
         <div className='hero-content'>
-          <h1><b>Relay</b> Send links to any browser, on any device. Instantly</h1>
+          <div className="hero-badge">
+            <ion-icon name="rocket"></ion-icon>
+            <span className="badge-text">Relay</span>
+          </div>
+          <h1>
+            Send links to <span className="highlight">any browser<svg className="squiggle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 150" preserveAspectRatio="none"><path d="M3.2,127.3c49.4-15.6,150.2-22.1,254.4-24.3c57.4-1.2,114.7-1.3,171.6,2.2c28.5,1.7,56.7,4.3,84.7,7.8" vectorEffect="non-scaling-stroke"></path></svg></span>,<br />
+            on any device. Instantly.
+          </h1>
+          <p className="hero-subtitle">Stop emailing yourself links. Cross-device sharing that actually works.</p>
         </div>
 
         <div className='sticky-cards'>
