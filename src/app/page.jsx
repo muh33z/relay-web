@@ -4,7 +4,18 @@ import './page.css'
 import NavBar from '../components/NavBar/NavBar'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { FaGithub, FaXTwitter, FaLinkedin } from 'react-icons/fa6'
+import { 
+  FaGithub, 
+  FaXTwitter, 
+  FaLinkedin,
+  FaChevronDown,
+  FaInfinity,
+  FaPaperPlane,
+  FaLayerGroup,
+  FaUnlock,
+  FaPlus,
+  FaMinus
+} from 'react-icons/fa6'
 import { ReactLenis } from 'lenis/react'
 import { useGSAP } from '@gsap/react'
 import { useEffect, useRef, useState } from 'react'
@@ -47,7 +58,7 @@ function FAQItem({ question, answer }) {
       <div className="faq-question" onClick={() => setIsOpen(!isOpen)}>
         <h4>{question}</h4>
         <div className="faq-icon">
-          <ion-icon name={isOpen ? 'remove' : 'add'}></ion-icon>
+          {isOpen ? <FaMinus /> : <FaPlus />}
         </div>
       </div>
       <div 
@@ -232,14 +243,14 @@ export default function LandingPage() {
               Relay - Link sharing steps
             </p>
             <div className="icon">
-              <ion-icon name='caret-down'></ion-icon>
+              <FaChevronDown />
             </div>
           </div>
 
           <div className='card card-back' id='card-1'>
             <h3>It just opens</h3>
             <div className="icon">
-              <ion-icon name='infinite'></ion-icon>
+              <FaInfinity />
             </div>
             <p>
               The link automatically opens in the right browser, on the right device
@@ -249,7 +260,7 @@ export default function LandingPage() {
           <div className="card card-back" id='card-2'>
             <h3>Send a link</h3>
             <div className="icon">
-              <ion-icon name='prism'></ion-icon>
+              <FaPaperPlane />
             </div>
             <p>
               Hit "Send with Relay". Pick exactly which browser or profile should open it.
@@ -259,7 +270,7 @@ export default function LandingPage() {
           <div className='card card-back' id='card-3'>
             <h3>Register your browsers</h3>
             <div className="icon">
-              <ion-icon name='layers'></ion-icon>
+              <FaLayerGroup />
             </div>
             <p>
               Install the Relay extension on every browser and profile you use.
@@ -269,7 +280,7 @@ export default function LandingPage() {
           <div className="card card-back" id='card-4'>
             <h3>Create your account</h3>
             <div className="icon">
-              <ion-icon name='lock-open'></ion-icon>
+              <FaUnlock />
             </div>
             <p>
               Sign up on the Relay web app.

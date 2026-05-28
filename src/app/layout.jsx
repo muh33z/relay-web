@@ -1,4 +1,3 @@
-import Script from 'next/script'
 import { Inter, Savate } from 'next/font/google'
 import { AuthProvider } from "@/context/AuthContext"
 import './globals.css'
@@ -14,18 +13,6 @@ export default function RootLayout({ children }) {
                     {children}
                 </AuthProvider>
             </body>
-
-            <Script
-                type='module'
-                src='https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js'
-                strategy='afterInteractive'
-            ></Script>
-
-            <Script
-                noModule
-                src='https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js'
-                strategy='afterInteractive'
-            ></Script>
         </html>
     )
 }
