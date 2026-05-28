@@ -4,6 +4,7 @@ import './page.css'
 import NavBar from '../components/NavBar/NavBar'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { FaGithub, FaXTwitter, FaLinkedin } from 'react-icons/fa6'
 import { ReactLenis } from 'lenis/react'
 import { useGSAP } from '@gsap/react'
 import { useEffect, useRef, useState } from 'react'
@@ -289,6 +290,29 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      <footer className="footer">
+        <div className="footer-content">
+          <div className="footer-brand">
+            <img src="/relay.png" alt="Relay logo" className="footer-logo" />
+            <span>Relay</span>
+          </div>
+          <div className="footer-socials">
+            <a href="https://github.com/muh33z" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <FaGithub />
+            </a>
+            <a href="https://x.com/muh33z" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <FaXTwitter />
+            </a>
+            <a href="https://www.linkedin.com/in/muheez-adeko-1818852b6/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <FaLinkedin />
+            </a>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <p>&copy; {new Date().getFullYear()} muh33z. All rights reserved.</p>
+        </div>
+      </footer>
     </>
   )
 }
