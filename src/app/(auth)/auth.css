@@ -3,55 +3,110 @@
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: #f9f9f9;
+    background-color: var(--base-200);
+    padding: 1rem;
 }
 
 .auth-card {
-    background: white;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    background: var(--base-100);
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--base-300);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
     text-align: center;
+}
+
+.auth-card h1 {
+    color: var(--base-800);
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+}
+
+.auth-card p {
+    color: #666;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
 }
 
 input {
     width: 100%;
-    padding: 12px;
+    padding: 14px;
     margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 6px;
+    border: 1px solid var(--base-300);
+    border-radius: 8px;
     font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s ease;
+    background-color: var(--base-100);
+    color: var(--base-800);
+}
+
+input:focus {
+    border-color: var(--base-600);
 }
 
 button {
     width: 100%;
-    padding: 12px;
-    background: #000;
-    color: #fff;
+    padding: 14px;
+    background: var(--base-400);
+    color: var(--base-100);
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
     font-weight: 600;
+    font-size: 16px;
     margin-top: 10px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover:not(:disabled) {
+    background-color: #e53e00;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.98);
 }
 
 button:disabled {
-    background: #666;
+    background: var(--base-500);
+    color: #999;
+    cursor: not-allowed;
 }
 
 .secondary {
     background: transparent;
-    color: #666;
+    color: var(--base-800);
     font-size: 14px;
+    margin-top: 15px;
+}
+
+.secondary:hover:not(:disabled) {
+    background: var(--base-300);
 }
 
 .error-badge {
     background: #fee2e2;
     color: #b91c1c;
-    padding: 8px;
-    border-radius: 4px;
+    padding: 10px;
+    border-radius: 8px;
     margin-bottom: 1rem;
     font-size: 14px;
+    border: 1px solid #fca5a5;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 2rem 1.5rem;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+    }
+    
+    .auth-container {
+        background-color: var(--base-100);
+        align-items: flex-start;
+        padding-top: 4rem;
+    }
 }
